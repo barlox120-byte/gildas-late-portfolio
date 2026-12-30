@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gildaslate.vercel.app/sitemap.xml

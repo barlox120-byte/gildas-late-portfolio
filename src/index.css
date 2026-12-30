@@ -1,0 +1,639 @@
+@import "tailwindcss";
+@source "./components/originkit";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
+  --color-obsidian: #0a0b0a;
+  --color-surface: #121413;
+  --color-surface-elevated: #171a18;
+  --color-emerald-brand: #2ecc70;
+  --color-emerald-hover: #26b863;
+  --color-ink: #f4f5f3;
+  --color-muted: #9da49f;
+}
+
+@layer base {
+  html {
+    background-color: #0a0b0a;
+    color: #f4f5f3;
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2ecc70;
+    outline-offset: 3px;
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes hero-float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(var(--float-rot, 0deg));
+  }
+  50% {
+    transform: translateY(-9px) rotate(calc(var(--float-rot, 0deg) + 2deg));
+  }
+}
+
+@keyframes hero-float-alt {
+  0%, 100% {
+    transform: translateY(0px) rotate(var(--float-rot, 0deg));
+  }
+  50% {
+    transform: translateY(8px) rotate(calc(var(--float-rot, 0deg) - 2.5deg));
+  }
+}
+
+.hero-float-slow {
+  animation: hero-float-slow 6.5s ease-in-out infinite;
+}
+
+.hero-float-alt {
+  animation: hero-float-alt 7.2s ease-in-out infinite;
+}
+
+@keyframes float-z-layer-a {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px);
+  }
+  50% {
+    transform: translate3d(0px, -7px, 0px);
+  }
+}
+
+@keyframes float-z-layer-b {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px);
+  }
+  50% {
+    transform: translate3d(0px, 6px, 0px);
+  }
+}
+
+.stage-3d {
+  perspective: 1450px;
+  perspective-origin: 50% 45%;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.phone-glass-sheen {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.04) 36%,
+    rgba(46, 204, 112, 0.08) 54%,
+    rgba(255, 255, 255, 0) 72%
+  );
+}
+
+.float-layer-a {
+  animation: float-z-layer-a 5.8s ease-in-out infinite;
+}
+
+.float-layer-b {
+  animation: float-z-layer-b 6.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track,
+  .hero-float-slow,
+  .hero-float-alt,
+  .float-layer-a,
+  .float-layer-b,
+  .motion-card-sheen {
+    animation: none !important;
+  }
+  .motion-row-reveal,
+  .motion-title-reveal,
+  .motion-rule-draw,
+  .motion-phone-rise,
+  .motion-halo-reveal,
+  .motion-curve-stroke,
+  .motion-curve-fill,
+  .motion-curve-dot,
+  .services-stage-aura,
+  .service-card-shell,
+  .service-photo-media,
+  .service-text-line {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .service-progress-fill,
+  .service-title-swap {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+}
+
+/* Signature editorial & hardware motion system for transformation rows */
+.motion-row-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 820ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: transform, opacity;
+}
+
+.motion-row-reveal[data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.motion-title-reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  filter: blur(4px);
+  transition:
+    opacity 780ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 120ms),
+    transform 900ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 120ms),
+    filter 760ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 120ms);
+  will-change: transform, opacity, filter;
+}
+
+.motion-title-reveal[data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0px);
+}
+
+.motion-rule-draw {
+  transform: scaleX(0);
+  opacity: 0.25;
+  transition:
+    transform 960ms cubic-bezier(0.65, 0, 0.35, 1) var(--reveal-delay, 0ms),
+    opacity 500ms ease var(--reveal-delay, 0ms);
+  will-change: transform, opacity;
+}
+
+.motion-rule-draw[data-revealed="true"] {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.motion-phone-rise {
+  opacity: 0;
+  transform: translate3d(0, 74px, 0) scale(0.955);
+  transition:
+    opacity 680ms cubic-bezier(0.22, 1, 0.36, 1) 120ms,
+    transform 1080ms cubic-bezier(0.16, 1, 0.3, 1) 120ms;
+  will-change: transform, opacity;
+}
+
+.motion-phone-rise[data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.motion-halo-reveal {
+  opacity: 0;
+  transform: scale(0.86);
+  transition:
+    opacity 1100ms cubic-bezier(0.22, 1, 0.36, 1) 240ms,
+    transform 1200ms cubic-bezier(0.16, 1, 0.3, 1) 240ms;
+}
+
+.motion-halo-reveal[data-revealed="true"] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.motion-curve-stroke {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  transition: stroke-dashoffset 1250ms cubic-bezier(0.16, 1, 0.3, 1) 520ms;
+}
+
+.motion-curve-stroke[data-revealed="true"] {
+  stroke-dashoffset: 0;
+}
+
+.motion-curve-fill {
+  opacity: 0;
+  transition: opacity 760ms cubic-bezier(0.22, 1, 0.36, 1) 760ms;
+}
+
+.motion-curve-fill[data-revealed="true"] {
+  opacity: 1;
+}
+
+.motion-curve-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  opacity: 0;
+  transition:
+    transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1) 1420ms,
+    opacity 320ms ease 1420ms;
+}
+
+.motion-curve-dot[data-revealed="true"] {
+  transform: scale(1);
+  opacity: 1;
+}
+
+@keyframes card-sheen-sweep {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(220%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.motion-card-sheen {
+  animation: card-sheen-sweep 1150ms cubic-bezier(0.22, 1, 0.36, 1) 820ms both;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Signature morphing split-panel motion system for Services showcase */
+.services-stage-aura {
+  transition: opacity 920ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+
+.service-card-shell {
+  transition:
+    transform 820ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.service-photo-media {
+  transition:
+    transform 1050ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.service-text-line {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  filter: blur(3px);
+  transition:
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms),
+    transform 680ms cubic-bezier(0.16, 1, 0.3, 1) var(--stagger, 0ms),
+    filter 540ms cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms);
+  will-change: transform, opacity, filter;
+}
+
+.service-text-line[data-active="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0px);
+}
+
+@keyframes service-progress-advance {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.service-progress-fill {
+  transform-origin: left center;
+  animation: service-progress-advance var(--slide-duration, 6500ms) linear forwards;
+}
+
+.service-progress-fill[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+@keyframes service-ambient-drift {
+  0%, 100% {
+    transform: translate3d(-1.5%, -1%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(1.5%, 1.5%, 0) scale(1.045);
+  }
+}
+
+.services-ambient-drift {
+  animation: service-ambient-drift 14s ease-in-out infinite;
+}
+
+@keyframes service-title-swap {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0px);
+  }
+}
+
+.service-title-swap {
+  animation: service-title-swap 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Video-inspired motion choreography for ProjectsSection */
+.project-word-reveal {
+  opacity: 0.14;
+  transform: translate3d(0, 20px, 0) scale(0.985);
+  filter: blur(4px);
+  transition:
+    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1) var(--word-delay, 0ms),
+    transform 760ms cubic-bezier(0.16, 1, 0.3, 1) var(--word-delay, 0ms),
+    filter 620ms cubic-bezier(0.22, 1, 0.36, 1) var(--word-delay, 0ms);
+  will-change: transform, opacity, filter;
+}
+
+.project-word-reveal[data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0px);
+}
+
+.project-fan-card {
+  transition:
+    transform 520ms cubic-bezier(0.16, 1, 0.3, 1) var(--fan-delay, 0ms),
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1) var(--fan-delay, 0ms),
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.project-fan-card:hover,
+.project-fan-card:focus-visible {
+  transition-delay: 0ms;
+}
+
+.project-fan-sheen {
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0) 28%,
+    rgba(255, 255, 255, 0.28) 48%,
+    rgba(255, 255, 255, 0) 68%
+  );
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 680ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-fan-card:hover .project-fan-sheen,
+.project-fan-card:focus-visible .project-fan-sheen {
+  transform: translate3d(120%, 0, 0);
+}
+
+.project-bento-reveal {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0) scale(0.96);
+  filter: blur(4px);
+  transition:
+    opacity 680ms cubic-bezier(0.22, 1, 0.36, 1) var(--card-delay, 0ms),
+    transform 820ms cubic-bezier(0.16, 1, 0.3, 1) var(--card-delay, 0ms),
+    filter 660ms cubic-bezier(0.22, 1, 0.36, 1) var(--card-delay, 0ms),
+    border-color 280ms ease,
+    box-shadow 320ms ease;
+  will-change: transform, opacity, filter;
+}
+
+.project-bento-reveal[data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0px);
+}
+
+.project-bento-reveal[data-revealed="true"]:hover {
+  transition-delay: 0ms;
+  transform: translate3d(0, -6px, 0) scale(1);
+}
+
+@keyframes project-filter-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.97);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+.project-filter-enter {
+  animation: project-filter-enter 520ms cubic-bezier(0.16, 1, 0.3, 1) var(--card-delay, 0ms) both;
+}
+
+@keyframes project-caption-swap {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.project-caption-swap {
+  animation: project-caption-swap 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes project-modal-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes project-modal-panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.95);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+.project-modal-backdrop {
+  animation: project-modal-backdrop-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.project-modal-panel {
+  animation: project-modal-panel-in 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Curved wave timeline choreography for MethodSection */
+.method-wave-path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  transition: stroke-dashoffset 1450ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+}
+
+.method-wave-path[data-revealed="true"] {
+  stroke-dashoffset: 0;
+}
+
+.method-node-pop {
+  opacity: 0;
+  transform: scale(0.72);
+  transition:
+    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1) var(--node-delay, 0ms),
+    transform 580ms cubic-bezier(0.34, 1.38, 0.64, 1) var(--node-delay, 0ms),
+    border-color 240ms ease,
+    box-shadow 260ms ease;
+  will-change: transform, opacity;
+}
+
+.method-node-pop[data-revealed="true"] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.method-node-pop[data-revealed="true"]:hover {
+  transition-delay: 0ms;
+  transform: translate3d(0, -3px, 0) scale(1.07);
+}
+
+.method-step-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 560ms cubic-bezier(0.22, 1, 0.36, 1) var(--method-delay, 0ms),
+    transform 660ms cubic-bezier(0.16, 1, 0.3, 1) var(--method-delay, 0ms);
+  will-change: transform, opacity;
+}
+
+.method-step-reveal[data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Subtle floating icon clouds for SkillsSection */
+@keyframes skills-float-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+@keyframes skills-float-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 7px, 0);
+  }
+}
+
+.skills-float-a {
+  animation: skills-float-a 6.2s ease-in-out infinite;
+}
+
+.skills-float-b {
+  animation: skills-float-b 7.1s ease-in-out infinite;
+}
+
+/* Floating review card entrance for TestimonialsSection */
+@keyframes testimonial-card-pop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) rotate(-3.6deg) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(-2.2deg) scale(1);
+  }
+}
+
+.testimonial-card-pop {
+  animation: testimonial-card-pop 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-ambient-drift,
+  .service-title-swap,
+  .project-caption-swap,
+  .project-filter-enter,
+  .project-modal-backdrop,
+  .project-modal-panel,
+  .skills-float-a,
+  .skills-float-b,
+  .testimonial-card-pop {
+    animation: none !important;
+  }
+  .project-word-reveal,
+  .project-fan-card,
+  .project-fan-sheen,
+  .project-bento-reveal,
+  .method-wave-path,
+  .method-node-pop,
+  .method-step-reveal {
+    transition: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    stroke-dashoffset: 0 !important;
+    transform: none !important;
+  }
+}
+
